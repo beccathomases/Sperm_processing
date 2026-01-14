@@ -32,7 +32,7 @@ for t = 2:T
     [cntrs_new, st,opts_used] = get_head_update_30fps(Iold, I, cntrsin, thresh);
     % ---- TELEPORT GUARD (right here) ----
     jump = hypot(cntrs_new(1,:) - cntrs_prev(1,:), cntrs_new(2,:) - cntrs_prev(2,:));
-    badJump = jump > opts.maxStep;
+    badJump = jump > opts_used.maxStep;
 
     % if bad jump, treat as failure (keep old if you want continuity)
     cntrs_new(:, badJump) = cntrs_prev(:, badJump);   % or NaN if you prefer
